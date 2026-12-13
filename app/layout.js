@@ -26,6 +26,7 @@ export default function RootLayout({ children }) {
     <html lang="en" data-loading="1">
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot + intro }} />
+        <style dangerouslySetInnerHTML={{ __html: 'html[data-intro="1"][data-loading="1"]{background:radial-gradient(ellipse 30% 26% at 0% 0%,rgba(150,140,255,.2),transparent),radial-gradient(ellipse 30% 24% at 100% 100%,rgba(255,170,140,.2),transparent),#fdfdfd}' }} />
         <link rel="preload" href="/hero-bg.webp" as="image" fetchPriority="high" />
         <noscript><style>{".hero-wrap,.mqtrack{opacity:1!important}.ldr{display:none!important}"}</style></noscript>
       </head>
