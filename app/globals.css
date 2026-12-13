@@ -1,0 +1,269 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{background:#0c1240;overflow-x:clip;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}body{font-family:"Inter Variable",system-ui,sans-serif;color:#101a4d;overflow-x:clip}
+/* The Hero wrapper fades in over this same artwork. Keep the scene's backplate visible through that opacity transition instead of exposing the solid navy section color. */
+#home{background-image:url("/hero-bg.webp");background-position:center;background-size:cover}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 60px -20px rgba(20,20,80,.45)}
+.glass-light{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 50px -24px rgba(70,70,180,.35)}
+@keyframes float{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}#home[data-off="1"] .float{animation-play-state:paused}
+.float{animation:float 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.float,.aurora::before,.aurora::after,.spark-in,.star-glow,.tag-word{animation:none!important}.mqwrap{overflow-x:auto}.dup{display:none}.loadbar{animation:none}}
+.ripple{position:fixed;z-index:60;width:12px;height:12px;margin:-6px;border-radius:9999px;pointer-events:none;background:radial-gradient(circle,rgba(167,139,250,.7),transparent 70%);animation:rip .7s ease-out forwards}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+:focus-visible{outline:2px solid #f08a76;outline-offset:3px}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+.loadbar{animation:load 1.2s ease-in-out infinite}
+.opacity-0 .loadbar{animation:none} /* the Journey's loading cover is invisible once its frames are in; its bar must stop animating too */
+@media (prefers-reduced-motion:reduce){.loadbar{animation:none}}
+.mask-top{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24svh);mask-image:linear-gradient(to bottom,transparent 0,#000 24svh)}
+
+/* Projects: soft drifting lavender / blue / pink light (transform-only animation = compositor cheap, no blur filters) */
+@keyframes drift{from{transform:translate3d(-4%,-2%,0) rotate(0) scale(1)}to{transform:translate3d(5%,3%,0) rotate(6deg) scale(1.08)}}
+/* translucent tinted glass (tech + contact cards, form panel) */
+
+/* spatial project rows: JS positions every card in one shared 3D scene */
+
+/* technologies: lighter, more transparent tinted glass + carousel states */
+@media (prefers-reduced-motion:reduce){.tech-glass{transition:none}}
+
+.aurora.aurora-paused::before,.aurora.aurora-paused::after{animation-play-state:paused} /* (two classes: it must out-rank the .aurora::before animation shorthand that follows) */
+
+
+.edge::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.12) 42%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ───────── Projects: floating browser windows ───────── */
+.win{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(250,249,255,.64) 55%,rgba(232,230,255,.72));border:1px solid rgba(255,255,255,.96);box-shadow:0 0 0 1px rgba(70,80,190,.13),0 1px 1px rgba(40,50,150,.1),0 14px 20px -10px rgba(50,60,170,.3),3px 40px 56px -26px rgba(50,60,170,.55),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(130,140,230,.3);transition:box-shadow .4s ease}
+.win-dark{background:linear-gradient(150deg,#29336f,#1a2255 55%,#11183f);border-color:rgba(221,226,255,.34);box-shadow:0 0 0 1px rgba(24,30,83,.22),0 1px 2px rgba(15,20,65,.28),0 14px 22px -10px rgba(24,30,88,.46),3px 40px 56px -26px rgba(24,30,88,.58),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(9,14,48,.5)}
+.win-back{box-shadow:0 0 0 1px rgba(70,80,190,.1),0 2px 3px rgba(40,50,150,.07),0 22px 32px -16px rgba(50,60,170,.26),4px 56px 72px -34px rgba(50,60,170,.44),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(130,140,230,.26)} /* the deeper row: longer, softer shadow */
+.win-dark.win-back{box-shadow:0 0 0 1px rgba(24,30,83,.18),0 2px 3px rgba(15,20,65,.2),0 22px 32px -16px rgba(24,30,88,.36),4px 56px 72px -34px rgba(24,30,88,.48),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(9,14,48,.44)}
+.win:hover{box-shadow:0 2px 3px rgba(63,60,160,.1),0 22px 30px -12px rgba(63,60,160,.4),0 56px 70px -30px rgba(63,60,160,.55),0 0 38px rgba(150,140,255,.42),inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(150,150,230,.25)}
+.win-dark:hover{box-shadow:0 2px 3px rgba(13,18,57,.24),0 22px 30px -12px rgba(24,30,88,.46),0 56px 70px -30px rgba(24,30,88,.56),0 0 38px rgba(126,136,240,.26),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(9,14,48,.45)}
+.win-shot{box-shadow:0 3px 8px rgba(30,40,100,.14)}
+.win-dark .win-shot{box-shadow:0 4px 10px rgba(5,8,30,.3)}
+.win-back .win-shot::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(212,218,255,.16)} /* atmospheric perspective: the far row sits a little further back in the haze */
+.win-bar{border-bottom:1px solid rgba(70,80,190,.09)}
+.win-dark .win-bar{border-bottom-color:rgba(224,230,255,.14)}
+.win-shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.2),rgba(255,255,255,0) 34%)} /* glass reflection over the screenshot */
+/* spatial rows: JS positions every card in one shared 3D scene. Cards are hidden until their screenshots are decoded, then fade in together (no pop-in). */
+.mqtrack{opacity:0;transition:opacity .7s ease}
+.mqtrack[data-ready]{opacity:1}
+.mqtrack[data-live]{position:relative;width:100%;perspective:1500px}
+.mqtrack[data-live]>*{position:absolute;left:0;top:0;will-change:transform}
+
+/* ───────── Hero: technology card, a physical 3D flip ───────── */
+/* Faces carry no backdrop-filter, so back-face culling stays reliable. Pointer handlers sit on the static outer box (+ 12px of slop), so the edge swinging past the cursor can never re-trigger it. */
+.flipcard{position:relative;perspective:1100px;cursor:pointer;outline-offset:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flipcard::before{content:"";position:absolute;inset:-12px}
+.float:has(.flipcard[data-flip="1"]),.float:has(.flipcard:focus-visible){animation-play-state:paused} /* the card holds still while it turns: a moving hit-area under the pointer is what makes hover-flips flicker */
+.flipcard-lift{transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.flipcard-inner{position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.34,1.12,.5,1)}
+.flipcard[data-flip="1"] .flipcard-lift{transform:translateZ(36px) scale(1.04)}
+.flipcard[data-flip="1"] .flipcard-inner{transform:rotateY(180deg)}
+.flipcard-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+  background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%) 130% 0/260% 100% no-repeat,linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08)),rgba(14,20,70,.55);
+  transition:background-position .95s cubic-bezier(.34,1.12,.5,1) .3s}
+.flipcard-front{transform:translateZ(1.5px)}
+.flipcard-back{position:absolute;inset:0;transform:rotateY(180deg) translateZ(1.5px);transition-delay:0s;
+  background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%) 130% 0/260% 100% no-repeat,linear-gradient(135deg,rgba(255,225,170,.34),rgba(240,135,127,.2)),rgba(30,26,90,.6)}
+.flipcard[data-flip="1"] .flipcard-front{background-position:-30% 0,0 0,0 0;transition-delay:0s}
+.flipcard[data-flip="1"] .flipcard-back{background-position:-30% 0,0 0,0 0;transition-delay:.3s}
+.flipcard-rim{position:absolute;inset:0;border-radius:1rem;border:1.5px solid rgba(196,206,255,.5);box-shadow:0 0 12px rgba(150,160,255,.25)} /* the glass edge, in the middle of the card's thickness: visible as a thin line while it turns edge-on */
+.flipcard-shadow{position:absolute;left:8%;right:8%;bottom:-18px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,12,60,.45),transparent);filter:blur(4px);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+.flipcard[data-flip="1"] .flipcard-shadow{transform:translateY(14px) scale(.78);opacity:.55}
+.sm-pupils{transform:translate(-3px,.5px);transition:transform .55s cubic-bezier(.22,1.2,.4,1) .55s}
+.sm-brow-l{transition:transform .5s cubic-bezier(.22,1.2,.4,1) .6s}
+.flipcard[data-flip="1"] .sm-pupils{transform:translate(2.6px,1px)}
+.flipcard[data-flip="1"] .sm-brow-l{transform:translateY(-2.6px) rotate(-3deg)}
+.sm-brow-l,.sm-pupils{transform-box:view-box}
+@media (prefers-reduced-motion:reduce){.flipcard-lift,.flipcard-inner,.flipcard-shadow,.flipcard-face,.sm-pupils,.sm-brow-l{transition-duration:.01ms;transition-delay:0s}}
+
+/* ───────── Technologies: cable, hardware and glass ───────── */
+.tech-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.62),rgba(255,255,255,0) 52%)}
+.thang:hover .tech-glare{opacity:.85}
+.tech-arrow{position:relative;display:grid;height:3.25rem;width:3.25rem;place-items:center;border-radius:9999px;border:1px solid rgba(255,255,255,.85);color:#101a4d;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.38));box-shadow:0 12px 26px -12px rgba(70,70,180,.55),inset 0 1px 0 rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s cubic-bezier(.22,1.2,.4,1),box-shadow .25s ease,background .25s ease,opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.tech-arrow:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(70,70,180,.6),0 0 0 4px rgba(150,140,255,.14),inset 0 1px 0 #fff}
+.tech-arrow:active:not(:disabled){transform:translateY(0) scale(.92);box-shadow:0 6px 12px -8px rgba(70,70,180,.6),inset 0 1px 0 rgba(255,255,255,.9)}
+.tech-arrow svg{transition:transform .25s ease}
+.tech-arrow[data-dir="next"]:hover:not(:disabled) svg{transform:translateX(2px)}.tech-arrow[data-dir="prev"]:hover:not(:disabled) svg{transform:translateX(-2px)}
+.tech-arrow:disabled{opacity:.38;cursor:default}
+@media (prefers-reduced-motion:reduce){.tech-glass,.tech-arrow,.tech-arrow svg,.tech-glare{transition:none}}
+
+/* ───────── Contact: atmosphere, button, accents, footer ───────── */
+
+
+
+.tag-word{display:inline-block;opacity:0;transform:translateY(6px);transition:color .3s ease,transform .3s ease}
+[data-reveal="1"] .tag-word{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.22,1,.36,1) var(--d,0s),color .3s ease}
+.tag-word:hover{color:#f08a76;transform:translateY(-2px)!important;transition-delay:0s!important;transition-duration:.25s!important}
+@media (prefers-reduced-motion:reduce){.ct-card,.ct-icon,.ct-go,.ct-field,.btn-arrow{transition:none}.tag-word{opacity:1;transform:none;transition:none}.star-glow{animation:none}.mqtrack{transition:none}}
+
+/* ═════════════════ DESIGN SYSTEM ═════════════════ */
+:root{--grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .8 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--navy:#101a4d;--coral:#f08a76;--peach:#ffc9a4;--edge:#e4e5fd;
+  /* fine film grain: baked once into a 200px SVG tile, so the pastel light never reads as a flat digital gradient (tested: a pre-baked PNG tile made no measurable difference and cost 34 KB of CSS) */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .36 0 0 0 0 .66 0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Type: Instrument Serif (display, one weight — never faux-bolded) + Manrope (everything functional). One scale, used everywhere; components never set their own font sizes for these roles.
+   hero 138px @1440 · section heading 109px · contact heading 165px · form heading 66px · card title 26px · lead 18px · body 15px · label 11.5px */
+.t-hero,.t-h1,.t-h1xl,.t-h2,.t-h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-synthesis:none;font-optical-sizing:auto}
+.font-body{font-family:"Manrope Variable","Manrope",system-ui,sans-serif}
+.t-h1,.t-h1xl,.t-h2{-webkit-text-stroke:.011em currentColor}
+.t-hero{font-size:clamp(3.4rem,9.4vw,9.25rem);line-height:.9;letter-spacing:-.028em}
+.t-h1{font-size:clamp(3.4rem,7.4vw,7rem);line-height:.92;letter-spacing:-.025em}
+.t-h1xl{font-size:clamp(4.6rem,12.2vw,11rem);line-height:.84;letter-spacing:-.03em}
+.t-h2{font-size:clamp(2.7rem,4.5vw,4.25rem);line-height:.98;letter-spacing:-.022em}
+.t-h3{font-size:1.8rem;line-height:1.05;letter-spacing:-.012em}
+.t-lead{font-family:"Manrope Variable",system-ui,sans-serif;font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.62;font-weight:500;letter-spacing:-.003em}
+.t-body{font-size:.9375rem;line-height:1.6;font-weight:500}
+.t-meta{font-size:.8125rem;line-height:1.4;font-weight:500;letter-spacing:.005em}
+.t-label{font-size:.72rem;line-height:1;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.accent-coral{-webkit-text-stroke-color:#f4977f;background:linear-gradient(100deg,#f08a76 10%,#ffa98e 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.eyebrow{display:flex;align-items:center;gap:.8rem;font-family:"Manrope Variable",system-ui,sans-serif;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.eyebrow::before{content:"";width:.62rem;height:.62rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb6a1,#f08a76 70%);box-shadow:0 0 10px rgba(240,138,118,.55)}
+.eyebrow i{display:block;height:1px;width:5.5rem;background:linear-gradient(90deg,rgba(16,26,77,.55),rgba(16,26,77,0))}
+
+/* ═════════════════ ATMOSPHERE ═════════════════
+   One luminous pastel language (lavender · periwinkle · icy blue · pale pink · peach · warm white) lit differently per section.
+   Every section starts and ends on --edge, so Projects → Skills → Contact meet without a seam. All static except the existing Projects drift. */
+.aurora{position:absolute;inset:0;overflow:hidden;background:var(--grain),linear-gradient(180deg,var(--edge) 0,#d0d7fa 22%,#d6d4fa 62%,var(--edge) 100%)}
+.aurora::before,.aurora::after{content:"";position:absolute;inset:-25%;will-change:transform;animation:drift 26s ease-in-out infinite alternate}
+.aurora::before{background:radial-gradient(ellipse 34% 28% at 14% 26%,rgba(255,200,226,.78),transparent 72%),radial-gradient(ellipse 36% 32% at 86% 18%,rgba(120,148,255,.9),transparent 70%),radial-gradient(ellipse 30% 22% at 46% 36%,rgba(255,255,255,.55),transparent 72%),radial-gradient(ellipse 40% 30% at 56% 80%,rgba(190,168,255,.5),transparent 72%)}
+.aurora::after{background:radial-gradient(ellipse 30% 24% at 78% 68%,rgba(255,196,176,.55),transparent 72%),radial-gradient(ellipse 32% 24% at 12% 76%,rgba(150,196,255,.62),transparent 72%),radial-gradient(ellipse 22% 18% at 38% 62%,rgba(255,214,236,.5),transparent 72%);animation-duration:36s;animation-direction:alternate-reverse}
+.atmo-skills{background:var(--grain),
+  radial-gradient(ellipse 34% 20% at 64% 17%,rgba(255,196,218,.82),transparent 72%),
+  radial-gradient(ellipse 22% 26% at 3% 34%,rgba(255,206,226,.6),transparent 72%),
+  radial-gradient(ellipse 36% 30% at 99% 36%,rgba(128,152,246,.95),transparent 70%),
+  radial-gradient(ellipse 34% 26% at 24% 36%,rgba(255,255,255,.78),transparent 72%),
+  radial-gradient(ellipse 26% 16% at 13% 82%,rgba(255,190,214,.78),transparent 74%),
+  radial-gradient(ellipse 28% 16% at 41% 87%,rgba(140,164,255,.72),transparent 74%),
+  radial-gradient(ellipse 24% 15% at 67% 82%,rgba(255,206,224,.7),transparent 74%),
+  radial-gradient(ellipse 26% 16% at 90% 85%,rgba(136,158,250,.7),transparent 74%),
+  linear-gradient(180deg,var(--edge) 0,#d0d7fa 24%,#c6cff9 62%,var(--edge) 100%)}
+.atmo-contact{background:var(--grain),
+  radial-gradient(ellipse 46% 16% at 90% 13%,rgba(146,168,255,.9),transparent 72%),
+  radial-gradient(ellipse 34% 14% at 3% 19%,rgba(255,204,228,.7),transparent 72%),
+  radial-gradient(ellipse 40% 16% at 40% 30%,rgba(255,255,255,.7),transparent 72%),
+  radial-gradient(ellipse 36% 13% at 4% 52%,rgba(160,180,255,.7),transparent 72%),
+  radial-gradient(ellipse 40% 17% at 52% 56%,rgba(255,255,255,.6),transparent 72%),
+  radial-gradient(ellipse 40% 17% at 70% 70%,rgba(255,194,174,.62),transparent 72%),
+  radial-gradient(ellipse 38% 15% at 14% 80%,rgba(142,164,255,.72),transparent 72%),
+  radial-gradient(ellipse 34% 13% at 88% 91%,rgba(255,198,222,.66),transparent 72%),
+  linear-gradient(180deg,var(--edge) 0,#dbdffc 30%,#e5e1fc 72%,#efe4f8 100%)}
+
+/* ═════════════════ MATERIALS ═════════════════ */
+
+/* Buttons: one language. Static navy → indigo → violet gradient, a hairline light border, a top-lit inner edge and a soft warm ambient glow. No moving light, ever. */
+.btn-navy{position:relative;display:inline-flex;align-items:center;justify-content:center;color:#fff;border-radius:9999px;border:1px solid rgba(196,202,255,.3);background:radial-gradient(70% 160% at 100% 100%,rgba(240,138,118,.34),transparent 70%),linear-gradient(105deg,#131b57 0%,#232a80 50%,#4a3b9c 100%);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 -1px 0 rgba(0,0,10,.3) inset,0 2px 3px rgba(20,28,90,.3),0 12px 20px -8px rgba(26,34,96,.55),0 24px 40px -18px rgba(75,59,156,.6),0 8px 34px -4px rgba(240,138,118,.3);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;-webkit-tap-highlight-color:transparent}
+.btn-navy:hover{transform:translateY(-2px);border-color:rgba(214,218,255,.5);box-shadow:0 1px 0 rgba(255,255,255,.26) inset,0 -1px 0 rgba(0,0,10,.3) inset,0 3px 4px rgba(20,28,90,.3),0 18px 26px -8px rgba(26,34,96,.6),0 32px 48px -18px rgba(75,59,156,.65),0 10px 42px -2px rgba(240,138,118,.42)}
+.btn-navy:active{transform:translateY(0) scale(.985);transition-duration:.12s}
+.btn-navy:focus-visible{outline:2px solid #f08a76;outline-offset:4px}
+.btn-arrow{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.btn-navy:hover .btn-arrow{transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){.btn-navy,.btn-arrow{transition:none}}
+
+/* ═════════════════ CONTACT ═════════════════ */
+.ct-field{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;border:1.5px solid rgba(128,140,240,.3);background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.28));box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 16px -14px rgba(80,90,200,.4)}
+.ct-field:hover{background:rgba(255,255,255,.62);border-color:rgba(128,140,240,.5)}
+.ct-field:focus{border-color:#f08a76;background:rgba(255,255,255,.82);box-shadow:0 0 0 4px rgba(240,138,118,.18),0 10px 24px -14px rgba(240,138,118,.6)}
+.ct-field::placeholder{color:#656b9c;font-weight:500}
+/* the three accent strokes: same position and shape as the original. Each sways a few degrees and breathes on its own timing (compositor-only rotate / translate / scale),
+   and leans away from the pointer when it comes near (--dx / --dy / --dr are set from a pointer handler on the little zone around them), easing back when it leaves. */
+.spk{position:absolute;width:3px;border-radius:3px;color:var(--coral);transform-origin:50% 100%;rotate:calc(var(--a)*1deg + var(--dr,0)*var(--k,1)*1deg);translate:calc(var(--dx,0)*var(--k,1)*1px) calc(var(--dy,0)*var(--k,1)*1px);transition:rotate .7s cubic-bezier(.22,1,.36,1),translate .7s cubic-bezier(.22,1,.36,1)}
+.spark-in{display:block;width:100%;height:100%;border-radius:inherit;background:currentColor;transform-origin:50% 100%;animation:sparksway var(--sd,5.4s) ease-in-out var(--sl,0s) infinite alternate,sparkbob var(--bd,7s) ease-in-out var(--bl,0s) infinite}
+@keyframes sparksway{from{rotate:-8deg}to{rotate:9deg}}
+@keyframes sparkbob{0%,100%{translate:0 0;scale:1}50%{translate:1.5px -3.5px;scale:1 .78}}
+.star-glow{animation:starglow 5s ease-in-out infinite}
+@keyframes starglow{0%,100%{opacity:.7;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.ct-idle .spark-in,.ct-idle .star-glow{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ct-card,.ct-icon,.ct-go,.ct-field,.spk{transition:none}.star-glow,.spark-in{animation:none}}
+
+/* ═════════════════ OPENING LOADER ═════════════════ */
+/* Opening screen: the kitten (the clip's own white is the page here: the cover is the same near-white, so there is no video rectangle, and the cat's pixels are never touched).
+   Brand colour only in the far corners, clear of the clip; the clip's empty left/right/top edge and its cropped-off bottom edge fade into the cover with a mask. */
+.ldr{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--navy);background:radial-gradient(ellipse 30% 26% at 0% 0%,rgba(150,140,255,.2),transparent),radial-gradient(ellipse 30% 24% at 100% 100%,rgba(255,170,140,.2),transparent),#fdfdfd;transition:opacity .75s cubic-bezier(.4,0,.2,1),visibility 0s linear .75s}
+html[data-skip-loader="1"] .ldr{display:none}
+html[data-skip-loader="1"] #home .loadbar{display:none}
+#restore-spacer{height:0;pointer-events:none}
+html[data-scroll-boot="1"] #restore-spacer{height:var(--scroll-boot-gap,0px)}
+html:not([data-intro]) .ldr{transition-duration:.45s,0s;transition-delay:0s,.45s}
+html:not([data-intro]) .ldr-cat{visibility:hidden}
+.ldr[data-state="leaving"]{opacity:0;visibility:hidden;pointer-events:none}
+.ldr-stage{flex:none;display:flex;flex-direction:column;align-items:center}
+.ldr-cat{position:relative;flex:none;width:clamp(21.5rem,112vw,48rem);aspect-ratio:16/9;-webkit-user-select:none;user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(180deg,transparent,#000 2.4%,#000 78%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(180deg,transparent,#000 2.4%,#000 78%,transparent);mask-composite:intersect}
+.ldr-cat img,.ldr-cat video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ldr-cat video{opacity:0}.ldr-cat video[data-show="1"]{opacity:1}
+.ldr-text{position:relative;margin:clamp(-.9rem,-1.6vw,-.4rem) 0 0;font-family:"Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.25rem,3.6vw,1.55rem);line-height:1;letter-spacing:.012em;color:rgba(16,26,77,.56);text-align:center}
+/* only if the clip has ended and the page is still not ready: the line breathes, the cat stays on its last frame (nothing replays) */
+.ldr[data-ended="1"] .ldr-text{animation:ldrbreath 2.8s ease-in-out infinite}
+@keyframes ldrbreath{0%,100%{opacity:.56}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.ldr{transition-duration:.2s,0s}html:not([data-intro]) .ldr{transition-duration:.2s,0s;transition-delay:0s,.2s}.ldr[data-ended="1"] .ldr-text{animation:none}}
+
+.t-h3{font-size:2rem}
+/* hero card: a clean dark glass with a lit top edge (the old white wash turned grey over the bright moon) */
+.flipcard-face{border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,236,210,.62),inset -1px 0 0 rgba(255,214,180,.34),inset 0 -22px 30px -26px rgba(150,160,255,.3),0 1px 2px rgba(5,8,40,.4),-8px 26px 40px -14px rgba(5,8,40,.65);
+  background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.34) 50%,transparent 62%) 130% 0/260% 100% no-repeat,linear-gradient(150deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 60%),linear-gradient(170deg,rgba(40,44,128,.62),rgba(14,18,74,.74))}
+.flipcard-back{background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.34) 50%,transparent 62%) 130% 0/260% 100% no-repeat,linear-gradient(150deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 38%,rgba(255,255,255,0) 60%),linear-gradient(170deg,rgba(96,52,120,.58),rgba(24,22,84,.76))}
+.flipcard-bar{border-bottom:1px solid rgba(255,255,255,.12)}
+
+
+/* ═════════════════ LIQUID GLASS — one material language ═════════════════
+   Shared by the Contact cards, the Get in Touch panel and the hanging technology cards. One light source (top-left, a little above the page): every object has a bright specular
+   edge on its upper-left, a faint return light on its lower-right, a thin inner border, saturated colour pulled in from what is behind it, and a shadow that falls down and
+   slightly right. Shapes, tints and radii stay each component's own. */
+:root{--r-win:24px;--r-card:28px;--r-panel:40px;
+  --sh-1:0 1px 2px rgba(40,50,150,.08),0 8px 16px -8px rgba(50,60,170,.22);
+  --sh-2:0 0 0 1px rgba(70,80,190,.1),0 1px 2px rgba(40,50,150,.08),0 14px 22px -10px rgba(50,60,170,.28),3px 34px 48px -26px rgba(50,60,170,.42);
+  --sh-3:0 0 0 1px rgba(70,80,190,.1),0 2px 3px rgba(40,50,150,.1),0 20px 30px -12px rgba(50,60,170,.34),5px 48px 66px -30px rgba(50,60,170,.5)}
+.glass-tint{--t1:rgba(255,255,255,.2);--t2:rgba(186,198,255,.12);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7) brightness(1.04);backdrop-filter:blur(14px) saturate(1.7) brightness(1.04);
+  background:radial-gradient(120% 80% at 10% 0%,rgba(255,255,255,.62),rgba(255,255,255,0) 48%),radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.3),rgba(255,255,255,0) 56%),linear-gradient(150deg,var(--t1),var(--t2));
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -26px 34px -28px rgba(90,100,235,.4)}
+.tint-0{--t1:rgba(255,255,255,.22);--t2:rgba(168,184,255,.2)}.tint-1{--t1:rgba(255,246,252,.22);--t2:rgba(255,184,218,.2)}.tint-2{--t1:rgba(247,243,255,.22);--t2:rgba(190,168,255,.22)}
+/* no backdrop-filter here on purpose: the breathing dot and the accent strokes animate over this panel, and a backdrop blur is re-applied to the whole surface whenever something over it changes (it cost ~40% of the frames). It only ever sits over smooth light, so the layered fill, rim and shadow carry the glass look. */
+.liquid-panel{
+  background:radial-gradient(90% 60% at 6% 0%,rgba(255,255,255,.62),rgba(255,255,255,0) 52%),radial-gradient(70% 70% at 100% 100%,rgba(255,255,255,.3),rgba(255,255,255,0) 58%),radial-gradient(60% 80% at 8% 100%,rgba(160,176,255,.26),rgba(160,176,255,0) 70%),radial-gradient(60% 80% at 92% 70%,rgba(255,196,214,.22),rgba(255,196,214,0) 70%),linear-gradient(135deg,rgba(255,255,255,.4),rgba(244,238,255,.24) 52%,rgba(255,236,245,.3));
+  border:1px solid rgba(255,255,255,.55);box-shadow:var(--sh-3),inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -40px 60px -46px rgba(120,120,240,.4)}
+/* hanging technology cards: the same glass, a touch more opaque (they hang over busy light), tinted per card, with colour pooled in the base and a lit reflection */
+.tech-glass{--glow:rgba(120,140,245,.5);--glow-in:rgba(130,150,255,.34);transition:box-shadow .4s ease;
+  background:linear-gradient(118deg,rgba(255,255,255,.66) 0,rgba(255,255,255,.14) 20%,rgba(255,255,255,0) 38%),radial-gradient(72% 46% at 50% 112%,var(--glow-in),transparent 72%),radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.26),rgba(255,255,255,0) 56%),linear-gradient(150deg,var(--t1),var(--t2));
+  box-shadow:var(--sh-1),0 36px 40px -26px var(--glow),inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -18px 28px -20px rgba(120,130,235,.36)}
+.tech-glass.tint-0{--t1:rgba(255,255,255,.4);--t2:rgba(176,192,255,.3);--glow:rgba(112,134,244,.55)}
+.tech-glass.tint-1{--t1:rgba(255,248,252,.4);--t2:rgba(255,188,220,.3);--glow:rgba(255,138,184,.5);--glow-in:rgba(255,160,200,.34)}
+.tech-glass.tint-2{--t1:rgba(247,243,255,.4);--t2:rgba(196,174,255,.34);--glow:rgba(154,124,244,.5);--glow-in:rgba(170,140,250,.34)}
+.thang:hover .tech-glass{box-shadow:var(--sh-1),0 46px 48px -26px var(--glow),0 0 30px rgba(160,150,255,.26),inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -18px 28px -20px rgba(120,130,235,.4)}
+
+/* Contact cards: all four react identically (elevation, a few degrees of 3D tilt that follows the pointer, a specular glint under it), whether or not they link anywhere yet. */
+.ct-card{--rx:0deg;--ry:0deg;--mx:22%;--my:0%;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;cursor:pointer;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease}
+.ct-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;background:radial-gradient(70% 55% at var(--mx) var(--my),rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.ct-card:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry));border-color:rgba(255,255,255,.85);box-shadow:var(--sh-3),0 0 34px rgba(150,140,255,.24),inset 0 1px 0 #fff,inset 1px 0 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -26px 34px -28px rgba(90,100,235,.45)}
+.ct-card:hover::before{opacity:.9}
+.ct-card:active{transform:perspective(900px) translateY(-2px) scale(.985);transition-duration:.12s}
+.ct-card:focus-visible{outline:2px solid #f08a76;outline-offset:4px}
+/* Contact: the sleeping kitten (CatCard) fills the card's padding box and carries the card's rim, hover lift and tilt like its three neighbours (the card's white hover glint stays underneath the clip: laid over it, it would wash the kitten out). The plate is the clip's own
+   near-white, so the clip sits on it without a visible edge and its pixels are never blended or tinted; the clip is bottom-anchored (the kitten is cropped by the clip itself, so it
+   rests on the card's lower edge). The faint coral rim breathes only while the kitten sleeps: the one hint that it can be clicked. */
+.ct-cat{position:absolute;inset:0;z-index:0;display:block;margin:0;padding:0;border:0;border-radius:calc(var(--r-card) - 1px);overflow:hidden;background:#fdfdfd;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ct-cat-m{position:absolute;bottom:0;left:50%;display:block;height:84%;width:auto;max-width:none;aspect-ratio:16/9;transform:translateX(-47.4%);pointer-events:none}
+video.ct-cat-m{opacity:0}video.ct-cat-m[data-show="1"]{opacity:1}
+.ct-cat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 2px rgba(240,138,118,.55)}
+.ct-cat[data-state="sleep"]::after{animation:ctcatrim 3.8s ease-in-out infinite}
+.ct-idle .ct-cat::after{animation-play-state:paused}
+.ct-cat:focus-visible{outline:2px solid #f08a76;outline-offset:4px}
+@keyframes ctcatrim{0%,100%{opacity:0}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.ct-cat::after{animation:none}}
+.ct-icon{transition:transform .5s cubic-bezier(.22,1.2,.4,1)}
+.ct-card:hover .ct-icon{transform:translateY(-3px) rotate(-6deg) scale(1.07)}
+.ct-go{transition:transform .35s cubic-bezier(.22,1.2,.4,1),background .3s ease,color .3s ease}
+.ct-card:hover .ct-go{transform:translate(2px,-2px);background:#101a4d;color:#fff}
+@media (prefers-reduced-motion:reduce){.ct-card,.ct-card:hover{transform:none}}
+.ct-rule{height:1.5px;border-radius:2px;background:linear-gradient(90deg,rgba(16,26,77,.78),rgba(104,96,196,.62) 48%,rgba(240,138,118,.95))}
+/* the dot beside GET IN TOUCH breathes: a slow scale and a soft glow (transform / opacity only) */
+.eyebrow-breathe{position:relative}
+.eyebrow-breathe::before{animation:dotbreath 2.6s ease-in-out infinite}
+.eyebrow-breathe::after{content:"";position:absolute;left:0;top:50%;width:.62rem;height:.62rem;margin-top:-.31rem;border-radius:50%;border:1.5px solid rgba(240,138,118,.85);animation:dotring 2.6s ease-out infinite;pointer-events:none}
+@keyframes dotbreath{0%,100%{transform:scale(.72);opacity:.55}50%{transform:scale(1.28);opacity:1}}
+@keyframes dotring{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(2.9);opacity:0}}
+.ct-idle .eyebrow-breathe::before,.ct-idle .eyebrow-breathe::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.eyebrow-breathe::before,.eyebrow-breathe::after{animation:none}}
